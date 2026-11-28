@@ -19,19 +19,19 @@ end
 user1 = User.find_or_create_by!(email: "user1@example.com") do |user|
   user.name = "伊藤"
   user.status = "映画好きです"
-  user.password = "password"
+  user.password = SecureRandom.hex(16)
 end
 
 user2 = User.find_or_create_by!(email: "user2@example.com") do |user|
   user.name = "佐藤"
   user.status = "アクション映画が好きです"
-  user.password = "password"
+  user.password = SecureRandom.hex(16)
 end
 
 user3 = User.find_or_create_by!(email: "user3@example.com") do |user|
   user.name = "田中"
   user.status = "映画をよく見ます"
-  user.password = "password"
+  user.password = SecureRandom.hex(16)
 end
 
 Post.find_or_create_by!(user: user1,title: "Spider-Man") do |post|
